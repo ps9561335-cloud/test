@@ -7,8 +7,9 @@ import requests
 
 st.set_page_config(page_title='홈앤쇼핑 상품상세 매출현황', layout='wide')
 
-SUPABASE_URL = st.secrets["SUPABASE_URL"]
-SUPABASE_KEY = st.secrets["SUPABASE_KEY"]
+SUPABASE_URL = st.secrets["supabase"]["url"]
+SUPABASE_KEY = st.secrets["supabase"]["key"]
+TABLE_NAME = st.secrets.get("supabase", {}).get("table_name", "sales")
 
 st.markdown("""
 <style>
@@ -35,7 +36,7 @@ def load_data():
         "apikey": SUPABASE_KEY,
         "Authorization": f"Bearer {SUPABASE_KEY}"
     }
-    url = f"{SUPABASE_URL}/rest/v1/sales?select=*&order=날짜.asc"
+    url = f"{SUPABASE_URL}/rest/v1/{TABLE_NAME}?select=*&order=날짜.asc"
     response = requests.get(url, headers=headers)
     data = response.json()
     df = pd.DataFrame(data)
