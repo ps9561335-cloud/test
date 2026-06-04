@@ -1,6 +1,10 @@
 # Streamlit
-.streamlit/
+.streamlit/secrets.toml
 *.streamlit.app/
+
+# Environment variables
+.env
+.env.local
 
 # Python
 __pycache__/

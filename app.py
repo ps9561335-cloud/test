@@ -7,8 +7,8 @@ import requests
 
 st.set_page_config(page_title='홈앤쇼핑 상품상세 매출현황', layout='wide')
 
-SUPABASE_URL = "https://oqnzclzlrmplbkjtjfny.supabase.co"
-SUPABASE_KEY = "sb_publishable_cGySSKnrJ_jL-tfg2FnQZA_32V_ZAlo"
+SUPABASE_URL = st.secrets["SUPABASE_URL"]
+SUPABASE_KEY = st.secrets["SUPABASE_KEY"]
 
 st.markdown("""
 <style>
