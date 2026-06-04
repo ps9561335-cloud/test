@@ -1,0 +1,27 @@
+# Streamlit
+.streamlit/
+*.streamlit.app/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Screenshots and temp files
+*_screenshot.png
+test_app.py
