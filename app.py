@@ -3,8 +3,12 @@ import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
 from datetime import datetime, timedelta
+import requests
 
 st.set_page_config(page_title='홈앤쇼핑 상품상세 매출현황', layout='wide')
+
+SUPABASE_URL = "https://oqnzclzlrmplbkjtjfny.supabase.co"
+SUPABASE_KEY = "sb_publishable_cGySSKnrJ_jL-tfg2FnQZA_32V_ZAlo"
 
 st.markdown("""
 <style>
@@ -27,7 +31,14 @@ body {
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv('data/sales.csv')
+    headers = {
+        "apikey": SUPABASE_KEY,
+        "Authorization": f"Bearer {SUPABASE_KEY}"
+    }
+    url = f"{SUPABASE_URL}/rest/v1/sales?select=*&order=날짜.asc"
+    response = requests.get(url, headers=headers)
+    data = response.json()
+    df = pd.DataFrame(data)
     df['날짜'] = pd.to_datetime(df['날짜'])
     return df
 
